@@ -1,0 +1,53 @@
+import random
+
+mahkumlar = []
+serbest_kalanlar = []
+infaz_edilen = ""
+
+for i in range(6):
+    sec = input("Okunan mahkum ismini yaz: ")
+    mahkumlar.append(sec)
+
+    print(f"Seçilen mahkum {sec} sahneye çıkarıldı")
+    print("SS subayı silahı çıkarıp rus ruletine hazır hale getirir")
+
+silah_patladi = False
+sayac = 1
+
+r = random.randint(1, 6)
+
+while silah_patladi is False:
+
+    if r == sayac:
+        print(f"BOOOM... {sayac}. mahkum öldü, diğerleri kurtuldu")
+
+        silah_patladi = True
+        infaz_edilen = mahkumlar[sayac - 1]
+
+    else:
+        print(f"TIK... {sayac}. mahkum kurtuldu, {sayac + 1}. sıradakine geçildi")
+
+        serbest_kalanlar.append(mahkumlar[sayac - 1])
+
+        sayac += 1
+
+for mahkum in mahkumlar:
+    if mahkum != infaz_edilen and mahkum not in serbest_kalanlar:
+        serbest_kalanlar.append(mahkum)
+
+print("\nSerbest kalanlar:")
+print(serbest_kalanlar)
+
+print("\nİnfaz edilen:")
+print(infaz_edilen)
+
+
+def rus_ruleti(rand=random.randint(1,6), sira=1, sayac=1):
+
+    if rand == sira:
+        print("BOOM {}. ".format(sayac))
+        return
+
+    else:
+        print(f"TIK {sayac} mahkum kurtuldu")
+        return rus_ruleti(rand, sira - 1, sayac + 1)
